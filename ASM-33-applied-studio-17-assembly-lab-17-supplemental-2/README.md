@@ -1,14 +1,14 @@
-# Applied Studio 17: assembly lab 17 supplemental 2
+# Map a toy mode dispatch to C
 
-Course: Assembly
-Module: Applied Studio 17: assembly lab 17 supplemental 2
+Reconstruct the supplied course-owned `bucket_tag` function in `model.c`. The two 32-bit unsigned inputs are a value in EDI and a mode in ESI. Keep `routine.S` unchanged.
 
-Use the starter folder first. The starter is intentionally incomplete, and the solution shows one clean way to finish the same build after the student has worked through it.
+Draw a row for each equality branch and one for the fall-through path. Trace the returned EAX for the same value with modes 0, 1, 2, and 3. Check how the logical shift treats the high bit. Compare your predictions with the supplied fixtures, then choose a different input that distinguishes the shift and mask paths.
 
-Suggested flow:
-- Read the module brief and identify the core requirement.
-- Complete the TODO markers in the starter implementation.
-- Test at least one custom case beyond the default example.
-- Compare against the solution only after the student has a working draft.
+From the selected role directory in the Linux x86-64 lab:
 
-Quick run hint: `cc main.c routine.S -o app && ./app`
+```sh
+cc -g -Wall -Wextra -Werror -std=c17 main.c model.c routine.S -o lab
+./lab
+```
+
+The untouched starter builds and reports a mismatch. The reference prints `Mode dispatch practice passed.` after all fixtures pass.

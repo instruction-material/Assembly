@@ -1,14 +1,14 @@
-# Applied Studio 17: assembly lab 17 supplemental 3
+# Recover a bounded hexadecimal digit score
 
-Course: Assembly
-Module: Applied Studio 17: assembly lab 17 supplemental 3
+Reconstruct the supplied course-owned `digit_score` routine in `model.c`. The value in EDI is an unsigned 32-bit word and ESI specifies how many low hexadecimal digits are considered. Keep the supplied Assembly routine unchanged.
 
-Use the starter folder first. The starter is intentionally incomplete, and the solution shows one clean way to finish the same build after the student has worked through it.
+Identify the input bound, loop termination, mask, shift, and accumulator update. For 0x2af and count 2, record the first two low digits, the shifted value after each step, and the accumulated result. Predict what happens at count zero and when the input asks for more digits than fit in the 32-bit word. Verify the C routine on the unchanged fixtures.
 
-Suggested flow:
-- Read the module brief and identify the core requirement.
-- Complete the TODO markers in the starter implementation.
-- Test at least one custom case beyond the default example.
-- Compare against the solution only after the student has a working draft.
+From the selected role directory in the Linux x86-64 lab:
 
-Quick run hint: `cc main.c routine.S -o app && ./app`
+```sh
+cc -g -Wall -Wextra -Werror -std=c17 main.c model.c routine.S -o lab
+./lab
+```
+
+The untouched starter builds and reports a mismatch. The reference prints `Hexadecimal loop practice passed.` after all fixtures pass.

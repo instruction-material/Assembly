@@ -1,40 +1,17 @@
-#include <stddef.h>
+#include <stdint.h>
 #include <stdio.h>
 
-/*****************
-*   CONSTANTS   *
-*****************/
+uint32_t bucket_tag(uint32_t, uint32_t);
+uint32_t model(uint32_t, uint32_t);
 
-#define SAMPLE_VALUE_COUNT 4U
-
-/*****************
-*   FUNCTIONS   *
-*****************/
-
-/**
- * @brief Transform one value using the assembly routine
- *
- * @param value Value to transform
- *
- * @return Transformed value
- */
-extern int transform_value(int value);
-
-/**
- * @brief Print the total for the transformed sample values
- *
- * @return Program exit status
- */
 int main(void) {
-    const int values[SAMPLE_VALUE_COUNT] = {3, 7, 11, 19};
-    int total = 0;
-
-    // Transform each input value and accumulate the total
-    for (size_t value_index = 0U; value_index < SAMPLE_VALUE_COUNT;
-         value_index++) {
-        total += transform_value(values[value_index]);
+    const uint32_t cases[][2] = {{6,0}, {6,1}, {6,2}, {6,3}, {UINT32_MAX,1}, {UINT32_MAX,2}, {0,UINT32_MAX}};
+    for (unsigned i = 0; i < sizeof cases / sizeof cases[0]; ++i) {
+        if (model(cases[i][0], cases[i][1]) != bucket_tag(cases[i][0], cases[i][1])) {
+            fprintf(stderr, "incorrect result in case %u\n", i);
+            return 1;
+        }
     }
-
-    printf("total=%d\n", total);
+    puts("Mode dispatch practice passed.");
     return 0;
 }

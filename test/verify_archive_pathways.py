@@ -27,6 +27,24 @@ PROJECTS = {
     "ASM-03-assembly-lab-17": (
         "model.c", "Reverse trace studio passed."
     ),
+    "ASM-29-applied-studio-15-assembly-lab-15-supplemental-2": (
+        None, "Stack locals practice passed."
+    ),
+    "ASM-30-applied-studio-15-assembly-lab-15-supplemental-3": (
+        None, "Recursive sum practice passed."
+    ),
+    "ASM-31-applied-studio-16-assembly-lab-16-supplemental-2": (
+        None, "Mixed-width ABI practice passed."
+    ),
+    "ASM-32-applied-studio-16-assembly-lab-16-supplemental-3": (
+        None, "Callback ABI practice passed."
+    ),
+    "ASM-33-applied-studio-17-assembly-lab-17-supplemental-2": (
+        "model.c", "Mode dispatch practice passed."
+    ),
+    "ASM-34-applied-studio-17-assembly-lab-17-supplemental-3": (
+        "model.c", "Hexadecimal loop practice passed."
+    ),
 }
 
 

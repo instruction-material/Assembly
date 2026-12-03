@@ -1,13 +1,16 @@
+#include <stdint.h>
 #include <stdio.h>
 
-extern int transform_value(int value);
+uint64_t recursive_total(uint64_t);
 
 int main(void) {
-    int values[] = {3, 7, 11, 19};
-    int total = 0;
-    for (int i = 0; i < 4; i++) {
-        total += transform_value(values[i]);
+    const uint64_t cases[] = {1, 0, 2, 3, 8, 16, 32};
+    for (unsigned i = 0; i < sizeof cases / sizeof cases[0]; ++i) {
+        if (recursive_total(cases[i]) != cases[i] * (cases[i] + 1u) / 2u) {
+            fprintf(stderr, "incorrect result in case %u\n", i);
+            return 1;
+        }
     }
-    printf("total=%d\n", total);
+    puts("Recursive sum practice passed.");
     return 0;
 }

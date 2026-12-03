@@ -1,14 +1,14 @@
-# Applied Studio 16: assembly lab 16 supplemental 3
+# Call a C callback with two arguments
 
-Course: Assembly
-Module: Applied Studio 16: assembly lab 16 supplemental 3
+Complete `invoke_adjusted` in `routine.S`. Its inputs are a value in RDI, a valid C callback pointer in RSI, and an offset in RDX. Invoke the callback exactly once with the value and offset as its two arguments. Align the stack before the call, restore it afterward, then add five to the callback’s 64-bit result. Use unsigned wraparound.
 
-Use the starter folder first. The starter is intentionally incomplete, and the solution shows one clean way to finish the same build after the student has worked through it.
+The driver records both arguments seen by the callback and its invocation count. For value 9 and offset 4, it returns `(9 XOR 4) + 5 = 18` from the wrapper. Trace the register holding the callback address and the registers holding its arguments immediately before the call.
 
-Suggested flow:
-- Read the module brief and identify the core requirement.
-- Complete the TODO markers in the starter implementation.
-- Test at least one custom case beyond the default example.
-- Compare against the solution only after the student has a working draft.
+From the selected role directory in the Linux x86-64 lab:
 
-Quick run hint: `cc main.c routine.S -o app && ./app`
+```sh
+cc -g -Wall -Wextra -Werror -std=c17 main.c routine.S -o lab
+./lab
+```
+
+The untouched starter builds and reports a mismatch. The reference prints `Callback ABI practice passed.` after all fixtures pass.

@@ -1,6 +1,6 @@
 # Source Backlog Ledger
 
-All 51 top-level source folders are active catalog targets. No inactive or support folders are currently outside active catalog links.
+The 51 catalog-era source folders include four historical folders listed below. The current catalog uses the authored replacement projects for those activities.
 
 ## Active source repairs
 
@@ -14,17 +14,13 @@ The Unit 5 supplemental folders now provide distinct LIFO-order and nested-call 
 
 ASM13 now has separate relocation, architecture comparison and SSE2 lane projects. The local probes verify starter and reference behavior, the ELF relocation and generated x86-64 and ARM64 listings. The source workflow verifies the same objectives with the Linux compiler matrix before site pin selection.
 
-The three primary applied studios now have separate stack snapshot, C result structure and toy classifier projects. Their supplemental transfer and extension packs remain in the backlog.
+The three primary applied studios now have separate stack snapshot, C result structure and toy classifier projects. The six supplemental transfer and extension projects cover nested stack locals, bounded recursion, mixed-width ABI arguments, a C callback, toy mode dispatch, and a bounded digit loop.
 
-Ten listed reference folders still share the generic arithmetic transform. Their optional transfer, extension and studio roles remain active content or distinct-purpose findings:
+## Superseded source folders
+
+These four historical folders retain the old arithmetic transform for archival links. Current Unit 10 supplemental lessons use the authored debugging project in ASM-09-unit-10-debugging-at-instruction-level. Current Unit 11 supplemental lessons use the authored performance project in ASM-10-unit-11-performance-and-code-shape.
 
 - `ASM-21-unit-10-debugging-at-instruction-level-supplemental-2`
 - `ASM-22-unit-10-debugging-at-instruction-level-supplemental-3`
 - `ASM-23-unit-11-performance-and-code-shape-supplemental-2`
 - `ASM-24-unit-11-performance-and-code-shape-supplemental-3`
-- `ASM-29-applied-studio-15-assembly-lab-15-supplemental-2`
-- `ASM-30-applied-studio-15-assembly-lab-15-supplemental-3`
-- `ASM-31-applied-studio-16-assembly-lab-16-supplemental-2`
-- `ASM-32-applied-studio-16-assembly-lab-16-supplemental-3`
-- `ASM-33-applied-studio-17-assembly-lab-17-supplemental-2`
-- `ASM-34-applied-studio-17-assembly-lab-17-supplemental-3`
