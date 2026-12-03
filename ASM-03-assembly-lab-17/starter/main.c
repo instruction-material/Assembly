@@ -1,13 +1,25 @@
+#include <limits.h>
 #include <stdio.h>
 
-extern int transform_value(int value);
+unsigned classify_activity(unsigned, unsigned);
+unsigned model_activity(unsigned, unsigned);
 
 int main(void) {
-    int values[] = {3, 7, 11, 19};
-    int total = 0;
-    for (int i = 0; i < 4; i++) {
-        total += transform_value(values[i]);
+    for (unsigned count = 0; count <= 24; ++count) {
+        for (unsigned flags = 0; flags <= 7; ++flags) {
+            if (model_activity(count, flags) != classify_activity(count, flags)) {
+                fprintf(stderr, "model differs at count=%u flags=%u\n", count, flags);
+                return 1;
+            }
+        }
     }
-    printf("total=%d\n", total);
+    if (model_activity(UINT_MAX, 1u) != 3 ||
+        classify_activity(UINT_MAX, 1u) != 3 ||
+        model_activity(UINT_MAX, UINT_MAX - 1u) != 0 ||
+        classify_activity(UINT_MAX, UINT_MAX - 1u) != 0) {
+        fputs("unsigned boundary differs\n", stderr);
+        return 1;
+    }
+    puts("Reverse trace studio passed.");
     return 0;
 }

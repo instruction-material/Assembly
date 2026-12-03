@@ -1,13 +1,19 @@
+#include <stdint.h>
 #include <stdio.h>
 
-extern int transform_value(int value);
+void capture_stack(uint64_t *output);
 
 int main(void) {
-    int values[] = {3, 7, 11, 19};
-    int total = 0;
-    for (int i = 0; i < 4; i++) {
-        total += transform_value(values[i]);
+    const uint64_t expected[] = {8, 24, 0, 32, 8, 8};
+    uint64_t output[] = {UINT64_MAX, UINT64_MAX, UINT64_MAX,
+                         UINT64_MAX, UINT64_MAX, UINT64_MAX};
+    capture_stack(output);
+    for (unsigned i = 0; i < sizeof expected / sizeof expected[0]; ++i) {
+        if (output[i] != expected[i]) {
+            fprintf(stderr, "wrong stack observation in field %u\n", i);
+            return 1;
+        }
     }
-    printf("total=%d\n", total);
+    puts("Stack trace studio passed.");
     return 0;
 }

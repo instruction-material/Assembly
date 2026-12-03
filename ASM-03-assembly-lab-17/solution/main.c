@@ -1,40 +1,25 @@
-#include <stddef.h>
+#include <limits.h>
 #include <stdio.h>
 
-/*****************
-*   CONSTANTS   *
-*****************/
+unsigned classify_activity(unsigned, unsigned);
+unsigned model_activity(unsigned, unsigned);
 
-#define SAMPLE_VALUE_COUNT 4U
-
-/*****************
-*   FUNCTIONS   *
-*****************/
-
-/**
- * @brief Transform one value using the assembly routine
- *
- * @param value Value to transform
- *
- * @return Transformed value
- */
-extern int transform_value(int value);
-
-/**
- * @brief Print the total for the transformed sample values
- *
- * @return Program exit status
- */
 int main(void) {
-    const int values[SAMPLE_VALUE_COUNT] = {3, 7, 11, 19};
-    int total = 0;
-
-    // Transform each input value and accumulate the total
-    for (size_t value_index = 0U; value_index < SAMPLE_VALUE_COUNT;
-         value_index++) {
-        total += transform_value(values[value_index]);
+    for (unsigned count = 0; count <= 24; ++count) {
+        for (unsigned flags = 0; flags <= 7; ++flags) {
+            if (model_activity(count, flags) != classify_activity(count, flags)) {
+                fprintf(stderr, "model differs at count=%u flags=%u\n", count, flags);
+                return 1;
+            }
+        }
     }
-
-    printf("total=%d\n", total);
+    if (model_activity(UINT_MAX, 1u) != 3 ||
+        classify_activity(UINT_MAX, 1u) != 3 ||
+        model_activity(UINT_MAX, UINT_MAX - 1u) != 0 ||
+        classify_activity(UINT_MAX, UINT_MAX - 1u) != 0) {
+        fputs("unsigned boundary differs\n", stderr);
+        return 1;
+    }
+    puts("Reverse trace studio passed.");
     return 0;
 }
