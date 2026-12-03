@@ -1,40 +1,28 @@
 #include <stddef.h>
+#include <stdint.h>
 #include <stdio.h>
+#include <limits.h>
 
-/*****************
-*   CONSTANTS   *
-*****************/
+struct pair_report { int64_t sum; int64_t difference; };
+_Static_assert(offsetof(struct pair_report, sum) == 0, "sum offset");
+_Static_assert(offsetof(struct pair_report, difference) == 8, "difference offset");
+_Static_assert(sizeof(struct pair_report) == 16, "report size");
 
-#define SAMPLE_VALUE_COUNT 4U
+void summarize_pair(int32_t, int32_t, struct pair_report *);
 
-/*****************
-*   FUNCTIONS   *
-*****************/
-
-/**
- * @brief Transform one value using the assembly routine
- *
- * @param value Value to transform
- *
- * @return Transformed value
- */
-extern int transform_value(int value);
-
-/**
- * @brief Print the total for the transformed sample values
- *
- * @return Program exit status
- */
 int main(void) {
-    const int values[SAMPLE_VALUE_COUNT] = {3, 7, 11, 19};
-    int total = 0;
-
-    // Transform each input value and accumulate the total
-    for (size_t value_index = 0U; value_index < SAMPLE_VALUE_COUNT;
-         value_index++) {
-        total += transform_value(values[value_index]);
+    const int32_t inputs[][2] = {{-10, 7}, {0, 0}, {12, -15},
+                                {INT32_MAX, INT32_MIN}, {INT32_MIN, INT32_MAX}};
+    for (unsigned i = 0; i < sizeof inputs / sizeof inputs[0]; ++i) {
+        const int32_t left = inputs[i][0], right = inputs[i][1];
+        struct pair_report report = {INT64_MAX, INT64_MAX};
+        summarize_pair(left, right, &report);
+        if (report.sum != (int64_t)left + right ||
+            report.difference != (int64_t)left - right) {
+            fprintf(stderr, "incorrect output fields in case %u\n", i);
+            return 1;
+        }
     }
-
-    printf("total=%d\n", total);
+    puts("ABI integration studio passed.");
     return 0;
 }

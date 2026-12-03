@@ -1,4 +1,4 @@
-"""Verify the three distinct optional Assembly pathway projects."""
+"""Verify optional Assembly pathways and applied studios."""
 
 import argparse
 import json
@@ -17,6 +17,15 @@ PROJECTS = {
     ),
     "ASM-28-asm13-expansion-ideas-and-next-steps-supplemental-3": (
         None, "Packed lane lab passed."
+    ),
+    "ASM-01-assembly-lab-15": (
+        None, "Stack trace studio passed."
+    ),
+    "ASM-02-assembly-lab-16": (
+        None, "ABI integration studio passed."
+    ),
+    "ASM-03-assembly-lab-17": (
+        "model.c", "Reverse trace studio passed."
     ),
 }
 

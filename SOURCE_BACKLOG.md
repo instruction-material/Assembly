@@ -14,11 +14,10 @@ The Unit 5 supplemental folders now provide distinct LIFO-order and nested-call 
 
 ASM13 now has separate relocation, architecture comparison and SSE2 lane projects. The local probes verify starter and reference behavior, the ELF relocation and generated x86-64 and ARM64 listings. The source workflow verifies the same objectives with the Linux compiler matrix before site pin selection.
 
-Thirteen active reference folders still share the generic arithmetic transform. Their optional transfer, extension and studio roles remain active content or distinct-purpose findings:
+The three primary applied studios now have separate stack snapshot, C result structure and toy classifier projects. Their supplemental transfer and extension packs remain in the backlog.
 
-- `ASM-01-assembly-lab-15`
-- `ASM-02-assembly-lab-16`
-- `ASM-03-assembly-lab-17`
+Ten listed reference folders still share the generic arithmetic transform. Their optional transfer, extension and studio roles remain active content or distinct-purpose findings:
+
 - `ASM-21-unit-10-debugging-at-instruction-level-supplemental-2`
 - `ASM-22-unit-10-debugging-at-instruction-level-supplemental-3`
 - `ASM-23-unit-11-performance-and-code-shape-supplemental-2`

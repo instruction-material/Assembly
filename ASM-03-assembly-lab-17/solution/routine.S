@@ -1,22 +1,26 @@
-/*****************
-*   CONSTANTS   *
-*****************/
-
-#define TRANSFORM_OFFSET 5
-
-
-/*****************
-*   FUNCTIONS   *
-*****************/
-
 #ifdef __APPLE__
-.global _transform_value
-// Transform input by doubling it and adding the lesson offset
-_transform_value:
+#define SYMBOL(name) _##name
 #else
-.global transform_value
-// Transform input by doubling it and adding the lesson offset
-transform_value:
+#define SYMBOL(name) name
 #endif
-	leal TRANSFORM_OFFSET(%rdi,%rdi), %eax
-	ret
+
+.intel_syntax noprefix
+.text
+.globl SYMBOL(classify_activity)
+SYMBOL(classify_activity):
+    xor eax, eax
+    test esi, 1
+    jz .Ldone
+    mov eax, 1
+    cmp edi, 6
+    jb .Ldone
+    mov eax, 2
+    cmp edi, 20
+    jb .Ldone
+    mov eax, 3
+.Ldone:
+    ret
+
+#ifndef __APPLE__
+.section .note.GNU-stack,"",@progbits
+#endif
