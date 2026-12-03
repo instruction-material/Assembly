@@ -1,14 +1,14 @@
-# Applied Studio 15: assembly lab 15 supplemental 2
+# Pass two stack locals to a nested helper
 
-Course: Assembly
-Module: Applied Studio 15: assembly lab 15 supplemental 2
+Complete `update_local_pair` in `routine.S`. Reserve two eight-byte fields in the parent frame. Save the incoming operands in order. Pass a pointer to the fields to the supplied child, which adds seven to the second field. After the child returns, XOR the first field with the updated second field, and remove the frame before returning. Use unsigned 64-bit wrapping.
 
-Use the starter folder first. The starter is intentionally incomplete, and the solution shows one clean way to finish the same build after the student has worked through it.
+For inputs 5 and 10, the child changes 10 to 17 and the returned XOR is 20. Sketch the addresses of the two fields relative to RSP before the call. Predict which field changes and confirm that the call site has 16-byte alignment.
 
-Suggested flow:
-- Read the module brief and identify the core requirement.
-- Complete the TODO markers in the starter implementation.
-- Test at least one custom case beyond the default example.
-- Compare against the solution only after the student has a working draft.
+From the selected role directory in the Linux x86-64 lab:
 
-Quick run hint: `cc main.c routine.S -o app && ./app`
+```sh
+cc -g -Wall -Wextra -Werror -std=c17 main.c routine.S -o lab
+./lab
+```
+
+The untouched starter builds and reports a mismatch. The reference prints `Stack locals practice passed.` after all fixtures pass.

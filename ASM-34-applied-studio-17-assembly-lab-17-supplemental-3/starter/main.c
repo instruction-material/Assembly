@@ -1,13 +1,17 @@
+#include <stdint.h>
 #include <stdio.h>
 
-extern int transform_value(int value);
+uint32_t digit_score(uint32_t, uint32_t);
+uint32_t model(uint32_t, uint32_t);
 
 int main(void) {
-    int values[] = {3, 7, 11, 19};
-    int total = 0;
-    for (int i = 0; i < 4; i++) {
-        total += transform_value(values[i]);
+    const uint32_t cases[][2] = {{0x2af,2}, {0x2af,3}, {0,8}, {UINT32_MAX,0}, {UINT32_MAX,8}, {UINT32_MAX,12}, {0x80000000u,UINT32_MAX}};
+    for (unsigned i = 0; i < sizeof cases / sizeof cases[0]; ++i) {
+        if (model(cases[i][0], cases[i][1]) != digit_score(cases[i][0], cases[i][1])) {
+            fprintf(stderr, "incorrect result in case %u\n", i);
+            return 1;
+        }
     }
-    printf("total=%d\n", total);
+    puts("Hexadecimal loop practice passed.");
     return 0;
 }

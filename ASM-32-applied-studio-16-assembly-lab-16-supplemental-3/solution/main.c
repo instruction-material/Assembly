@@ -1,40 +1,29 @@
-#include <stddef.h>
+#include <stdint.h>
 #include <stdio.h>
 
-/*****************
-*   CONSTANTS   *
-*****************/
+typedef uint64_t (*operation)(uint64_t, uint64_t);
+uint64_t invoke_adjusted(uint64_t, operation, uint64_t);
 
-#define SAMPLE_VALUE_COUNT 4U
+static uint64_t call_count, actual_value, actual_offset;
 
-/*****************
-*   FUNCTIONS   *
-*****************/
+static uint64_t record_xor(uint64_t value, uint64_t offset) {
+    ++call_count;
+    actual_value = value;
+    actual_offset = offset;
+    return value ^ offset;
+}
 
-/**
- * @brief Transform one value using the assembly routine
- *
- * @param value Value to transform
- *
- * @return Transformed value
- */
-extern int transform_value(int value);
-
-/**
- * @brief Print the total for the transformed sample values
- *
- * @return Program exit status
- */
 int main(void) {
-    const int values[SAMPLE_VALUE_COUNT] = {3, 7, 11, 19};
-    int total = 0;
-
-    // Transform each input value and accumulate the total
-    for (size_t value_index = 0U; value_index < SAMPLE_VALUE_COUNT;
-         value_index++) {
-        total += transform_value(values[value_index]);
+    const uint64_t cases[][2] = {{9,4}, {3,3}, {UINT64_MAX,0}, {0,UINT64_MAX}};
+    for (unsigned i = 0; i < sizeof cases / sizeof cases[0]; ++i) {
+        const uint64_t value = cases[i][0], offset = cases[i][1];
+        call_count = 0;
+        if (invoke_adjusted(value, record_xor, offset) != (value ^ offset) + 5u ||
+            call_count != 1 || actual_value != value || actual_offset != offset) {
+            fprintf(stderr, "callback contract differs in case %u\n", i);
+            return 1;
+        }
     }
-
-    printf("total=%d\n", total);
+    puts("Callback ABI practice passed.");
     return 0;
 }

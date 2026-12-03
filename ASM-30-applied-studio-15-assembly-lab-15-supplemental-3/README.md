@@ -1,14 +1,14 @@
-# Applied Studio 15: assembly lab 15 supplemental 3
+# Trace a bounded recursive sum
 
-Course: Assembly
-Module: Applied Studio 15: assembly lab 15 supplemental 3
+Complete `recursive_total` in `routine.S`. The input is an unsigned integer from 0 through 32. Return zero at the base case. For a positive input, call the same routine with one less, then add the current frame’s saved input to the result. Preserve it in that frame before the call and restore the stack afterward.
 
-Use the starter folder first. The starter is intentionally incomplete, and the solution shows one clean way to finish the same build after the student has worked through it.
+For input 3, entry arguments are 3, 2, 1, and 0. The returns are 0, 1, 3, and 6. Predict the changes in RSP before each recursive call and the first value added on the way back out. Repeat for zero, where there is no recursive call.
 
-Suggested flow:
-- Read the module brief and identify the core requirement.
-- Complete the TODO markers in the starter implementation.
-- Test at least one custom case beyond the default example.
-- Compare against the solution only after the student has a working draft.
+From the selected role directory in the Linux x86-64 lab:
 
-Quick run hint: `cc main.c routine.S -o app && ./app`
+```sh
+cc -g -Wall -Wextra -Werror -std=c17 main.c routine.S -o lab
+./lab
+```
+
+The untouched starter builds and reports a mismatch. The reference prints `Recursive sum practice passed.` after all fixtures pass.

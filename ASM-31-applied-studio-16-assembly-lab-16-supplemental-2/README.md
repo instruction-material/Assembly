@@ -1,14 +1,14 @@
-# Applied Studio 16: assembly lab 16 supplemental 2
+# Mix signed bytes and unsigned words correctly
 
-Course: Assembly
-Module: Applied Studio 16: assembly lab 16 supplemental 2
+Complete `mixed_total` in `routine.S`. The C caller provides a signed 8-bit value in DIL and an unsigned 16-bit value in SI. Read the declared width of each input. Widen the signed byte with sign extension and the unsigned word with zero extension. Add the widened values and return a signed 32-bit total in EAX.
 
-Use the starter folder first. The starter is intentionally incomplete, and the solution shows one clean way to finish the same build after the student has worked through it.
+For −5 and 300, the result is 295. For −128 and 65535, it is 65407. Explain what the incorrect result would be if you interpreted either argument using the other argument’s signedness. Then apply the same reasoning to the mixed-sign cases in the driver.
 
-Suggested flow:
-- Read the module brief and identify the core requirement.
-- Complete the TODO markers in the starter implementation.
-- Test at least one custom case beyond the default example.
-- Compare against the solution only after the student has a working draft.
+From the selected role directory in the Linux x86-64 lab:
 
-Quick run hint: `cc main.c routine.S -o app && ./app`
+```sh
+cc -g -Wall -Wextra -Werror -std=c17 main.c routine.S -o lab
+./lab
+```
+
+The untouched starter builds and reports a mismatch. The reference prints `Mixed-width ABI practice passed.` after all fixtures pass.

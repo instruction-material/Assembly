@@ -1,40 +1,16 @@
-#include <stddef.h>
+#include <stdint.h>
 #include <stdio.h>
 
-/*****************
-*   CONSTANTS   *
-*****************/
+uint64_t update_local_pair(uint64_t, uint64_t);
 
-#define SAMPLE_VALUE_COUNT 4U
-
-/*****************
-*   FUNCTIONS   *
-*****************/
-
-/**
- * @brief Transform one value using the assembly routine
- *
- * @param value Value to transform
- *
- * @return Transformed value
- */
-extern int transform_value(int value);
-
-/**
- * @brief Print the total for the transformed sample values
- *
- * @return Program exit status
- */
 int main(void) {
-    const int values[SAMPLE_VALUE_COUNT] = {3, 7, 11, 19};
-    int total = 0;
-
-    // Transform each input value and accumulate the total
-    for (size_t value_index = 0U; value_index < SAMPLE_VALUE_COUNT;
-         value_index++) {
-        total += transform_value(values[value_index]);
+    const uint64_t cases[][2] = {{5,10}, {0,0}, {UINT64_MAX, UINT64_MAX}, {14, UINT64_MAX - 4u}};
+    for (unsigned i = 0; i < sizeof cases / sizeof cases[0]; ++i) {
+        if (update_local_pair(cases[i][0], cases[i][1]) != (cases[i][0] ^ (cases[i][1] + 7u))) {
+            fprintf(stderr, "incorrect result in case %u\n", i);
+            return 1;
+        }
     }
-
-    printf("total=%d\n", total);
+    puts("Stack locals practice passed.");
     return 0;
 }
