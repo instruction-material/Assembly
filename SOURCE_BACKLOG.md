@@ -12,18 +12,17 @@ The Unit 6 optional packs now investigate six-register mapping and a seventh sta
 
 The Unit 5 supplemental folders now provide distinct LIFO-order and nested-call frame investigations with source-matched readings and trace worksheets. Before selecting a site source pin, require the exact review head's GCC and Clang native jobs, actual stack/return observations and independent retained-artifact acceptance. Source preparation alone is not completed coursework.
 
-Sixteen active reference folders still share the generic arithmetic transform. Their optional transfer, extension and studio roles remain active content or distinct-purpose findings:
+ASM13 now has separate relocation, architecture comparison and SSE2 lane projects. The local probes verify starter and reference behavior, the ELF relocation and generated x86-64 and ARM64 listings. The source workflow verifies the same objectives with the Linux compiler matrix before site pin selection.
+
+Thirteen active reference folders still share the generic arithmetic transform. Their optional transfer, extension and studio roles remain active content or distinct-purpose findings:
 
 - `ASM-01-assembly-lab-15`
 - `ASM-02-assembly-lab-16`
 - `ASM-03-assembly-lab-17`
-- `ASM-11-asm13-expansion-ideas-and-next-steps`
 - `ASM-21-unit-10-debugging-at-instruction-level-supplemental-2`
 - `ASM-22-unit-10-debugging-at-instruction-level-supplemental-3`
 - `ASM-23-unit-11-performance-and-code-shape-supplemental-2`
 - `ASM-24-unit-11-performance-and-code-shape-supplemental-3`
-- `ASM-27-asm13-expansion-ideas-and-next-steps-supplemental-2`
-- `ASM-28-asm13-expansion-ideas-and-next-steps-supplemental-3`
 - `ASM-29-applied-studio-15-assembly-lab-15-supplemental-2`
 - `ASM-30-applied-studio-15-assembly-lab-15-supplemental-3`
 - `ASM-31-applied-studio-16-assembly-lab-16-supplemental-2`

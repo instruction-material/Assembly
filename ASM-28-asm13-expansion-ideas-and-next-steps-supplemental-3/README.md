@@ -1,14 +1,12 @@
-# ASM13 Expansion Ideas and Next Steps supplemental 3
+# Add four packed 32-bit lanes with SSE2
 
-Course: Assembly
-Module: ASM13 Expansion Ideas and Next Steps supplemental 3
+Complete `add_four` in `routine.S` using SSE2 on Linux x86-64. Three pointers arrive in RDI, RSI, and RDX. Each input points to four readable 32-bit values. The destination has space for four values and is separate from the inputs. The buffers can be unaligned to 16 bytes. Use `movdqu` to load and store the 16-byte blocks, and `paddd` to add corresponding lanes with 32-bit wrapping.
 
-Use the starter folder first. The starter is intentionally incomplete, and the solution shows one clean way to finish the same build after the student has worked through it.
+From the selected role directory:
 
-Suggested flow:
-- Read the module brief and identify the core requirement.
-- Complete the TODO markers in the starter implementation.
-- Test at least one custom case beyond the default example.
-- Compare against the solution only after the student has a working draft.
+```sh
+cc -Wall -Wextra -Werror -std=c17 main.c routine.S -o lab
+./lab
+```
 
-Quick run hint: `cc main.c routine.S -o app && ./app`
+The starter builds and fails the first lane check. Predict the result of adding `[1, UINT32_MAX, 0x80000000, 10]` to `[5, 1, 0x80000000, 13]`. The result is `[6, 0, 0, 23]`; each lane wraps independently, and the neighboring destination elements must retain 71 and 72. The completed program prints `Packed lane lab passed.` Change one lane and predict which output changes before running the test again.

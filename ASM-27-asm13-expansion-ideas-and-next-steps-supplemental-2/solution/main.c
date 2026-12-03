@@ -1,40 +1,23 @@
-#include <stddef.h>
+#include <limits.h>
 #include <stdio.h>
 
-/*****************
-*   CONSTANTS   *
-*****************/
+unsigned assembly_mix(unsigned left, unsigned right);
+unsigned mix_words(unsigned left, unsigned right);
 
-#define SAMPLE_VALUE_COUNT 4U
-
-/*****************
-*   FUNCTIONS   *
-*****************/
-
-/**
- * @brief Transform one value using the assembly routine
- *
- * @param value Value to transform
- *
- * @return Transformed value
- */
-extern int transform_value(int value);
-
-/**
- * @brief Print the total for the transformed sample values
- *
- * @return Program exit status
- */
 int main(void) {
-    const int values[SAMPLE_VALUE_COUNT] = {3, 7, 11, 19};
-    int total = 0;
-
-    // Transform each input value and accumulate the total
-    for (size_t value_index = 0U; value_index < SAMPLE_VALUE_COUNT;
-         value_index++) {
-        total += transform_value(values[value_index]);
+    const unsigned cases[][2] = {{9, 3}, {0, 0}, {0, UINT_MAX},
+                                 {UINT_MAX, 0}, {UINT_MAX, UINT_MAX}};
+    for (unsigned i = 0; i < sizeof cases / sizeof cases[0]; ++i) {
+        const unsigned left = cases[i][0];
+        const unsigned right = cases[i][1];
+        const unsigned expected = mix_words(left, right);
+        const unsigned actual = assembly_mix(left, right);
+        if (actual != expected) {
+            fprintf(stderr, "left=%u right=%u expected=%u actual=%u\n",
+                    left, right, expected, actual);
+            return 1;
+        }
     }
-
-    printf("total=%d\n", total);
+    puts("Architecture comparison lab passed.");
     return 0;
 }
