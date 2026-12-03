@@ -1,40 +1,24 @@
-#include <stddef.h>
+#include <stdint.h>
 #include <stdio.h>
 
-/*****************
-*   CONSTANTS   *
-*****************/
+void add_four(const uint32_t *left, const uint32_t *right, uint32_t *output);
 
-#define SAMPLE_VALUE_COUNT 4U
-
-/*****************
-*   FUNCTIONS   *
-*****************/
-
-/**
- * @brief Transform one value using the assembly routine
- *
- * @param value Value to transform
- *
- * @return Transformed value
- */
-extern int transform_value(int value);
-
-/**
- * @brief Print the total for the transformed sample values
- *
- * @return Program exit status
- */
 int main(void) {
-    const int values[SAMPLE_VALUE_COUNT] = {3, 7, 11, 19};
-    int total = 0;
-
-    // Transform each input value and accumulate the total
-    for (size_t value_index = 0U; value_index < SAMPLE_VALUE_COUNT;
-         value_index++) {
-        total += transform_value(values[value_index]);
+    _Alignas(16) const uint32_t left[5] = {0, 1, UINT32_MAX, 0x80000000u, 10};
+    _Alignas(16) const uint32_t right[5] = {0, 5, 1, 0x80000000u, 13};
+    _Alignas(16) uint32_t storage[6] = {71, 51, 52, 53, 54, 72};
+    add_four(left + 1, right + 1, storage + 1);
+    for (unsigned i = 0; i < 4; ++i) {
+        const uint32_t expected = left[i + 1] + right[i + 1];
+        if (storage[i + 1] != expected) {
+            fprintf(stderr, "incorrect result in lane %u\n", i);
+            return 1;
+        }
     }
-
-    printf("total=%d\n", total);
+    if (storage[0] != 71 || storage[5] != 72) {
+        fputs("store changed a neighboring element\n", stderr);
+        return 1;
+    }
+    puts("Packed lane lab passed.");
     return 0;
 }
