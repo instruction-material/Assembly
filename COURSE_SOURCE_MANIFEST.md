@@ -47,10 +47,6 @@ Canonical source repository: `Assembly`
 | `ASM-18-unit-8-system-calls-and-runtime-interaction-supplemental-3` |
 | `ASM-19-unit-9-reading-compiler-output-supplemental-2` |
 | `ASM-20-unit-9-reading-compiler-output-supplemental-3` |
-| `ASM-21-unit-10-debugging-at-instruction-level-supplemental-2` |
-| `ASM-22-unit-10-debugging-at-instruction-level-supplemental-3` |
-| `ASM-23-unit-11-performance-and-code-shape-supplemental-2` |
-| `ASM-24-unit-11-performance-and-code-shape-supplemental-3` |
 | `ASM-25-unit-12-security-and-reliability-visibility-supplemental-2` |
 | `ASM-26-unit-12-security-and-reliability-visibility-supplemental-3` |
 | `ASM-27-asm13-expansion-ideas-and-next-steps-supplemental-2` |
@@ -82,3 +78,14 @@ The two mapped Unit 6 supplemental folders have distinct argument-register and s
 ## Unit 7 optional memory contracts
 
 The two mapped Unit 7 supplemental folders separate pointer-table record lookup from bounded overlap copying. Require both compiler jobs, independent value checks and actual owned-memory debugger observations before site integration.
+
+## Historical source folders
+
+These folders preserve earlier links. The current lessons use the replacement projects shown here.
+
+| Historical folder | Current project |
+| --- | --- |
+| `ASM-21-unit-10-debugging-at-instruction-level-supplemental-2` | `ASM-09-unit-10-debugging-at-instruction-level` |
+| `ASM-22-unit-10-debugging-at-instruction-level-supplemental-3` | `ASM-09-unit-10-debugging-at-instruction-level` |
+| `ASM-23-unit-11-performance-and-code-shape-supplemental-2` | `ASM-10-unit-11-performance-and-code-shape` |
+| `ASM-24-unit-11-performance-and-code-shape-supplemental-3` | `ASM-10-unit-11-performance-and-code-shape` |
